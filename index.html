@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VCE AMR – Next Generation Autonomous Mobile Robots</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --navy: #0a1a3f;
+      --navy-soft: #132a63;
+      --bg: #ffffff;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      --transition: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--navy);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3ff;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: #e5e7f5;
+      max-width: 520px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #f3f4ff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e5e7f5;
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .hero-right {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top left, #1f2a60, #050816);
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-right-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-right-text {
+      font-size: 0.85rem;
+      color: #cbd5f5;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: #e5e7f5;
+    }
+
+    .hero-metric span {
+      display: block;
+    }
+
+    .hero-metric-strong {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .section-link {
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .section-link:hover { text-decoration: underline; }
+
+    /* PRODUCT GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    .card-image-wrapper {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .card-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .card-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-link {
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    /* DETAILS SECTIONS */
+    .details-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .details-section h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .details-section p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .details-section a {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .details-section a:hover { text-decoration: underline; }
+
+    /* ABOUT + CONTACT */
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .two-column { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .about-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .contact-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.3rem;
+      background: #f9fafb;
+    }
+
+    .contact-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-row {
+      font-size: 0.88rem;
+      color: #374151;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.3rem 1.5rem 1.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f9fafb;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1rem 1rem 0.5rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .modal-specs {
+      margin-top: 0.7rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .btn-outline {
+      border-color: var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-primary-modal {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary-modal:hover {
+      background: var(--navy-soft);
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="nav-logo">V</div>
+        <div class="nav-title">VCE AMR</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">Autonomous mobile robotics</div>
+        <h1 class="hero-title">
+          Next generation autonomous mobile robots by VCE AMR
+        </h1>
+        <p class="hero-subtitle">
+          Industrial‑grade AMRs and charging solutions engineered for safe, scalable and efficient material movement in modern factories and warehouses.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Explore products</a>
+          <a href="#contact" class="btn btn-ghost">Talk to our team</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-right-title">Built for real‑world intralogistics</div>
+        <div class="hero-right-text">
+          From 1 ton to 3 ton payloads and automated charging, the VCE AMR portfolio is designed to integrate into existing operations with minimal disruption.
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="hero-metric-strong">1–3 t</span>
+            <span>Payload range</span>
+          </div>
+          <div class="hero-metric">
+            <span class="hero-metric-strong">24/7</span>
+            <span>Fleet‑ready operation</span>
+          </div>
+          <div class="hero-metric">
+            <span class="hero-metric-strong">Safe</span>
+            <span>Navigation & sensors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">VCE AMR product family</h2>
+          <p class="section-subtitle">
+            A focused portfolio of autonomous mobile robots and an auto charging station to cover light, medium and heavy‑duty material handling.
+          </p>
+        </div>
+        <a href="#contact" class="section-link">Request product brochure →</a>
+      </div>
+
+      <div class="grid">
+        <!-- 1 Ton AMR -->
+        <article class="card" data-product="1-ton">
+          <div class="card-image-wrapper">
+            <img src="1 Ton AMR.png" alt="1 Ton AMR" />
+          </div>
+          <div class="card-body">
+            <div class="card-title">1 Ton VCE AMR</div>
+            <div class="card-tagline">
+              Compact AMR for light‑duty intralogistics, line‑side delivery and kitting.
+            </div>
+            <div class="card-footer">
+              <span>Payload: 1 ton</span>
+              <a href="#details-1-ton" class="card-link">View details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 Ton AMR -->
+        <article class="card" data-product="2-ton">
+          <div class="card-image-wrapper">
+            <img src="2 Ton AMR.png" alt="2 Ton AMR" />
+          </div>
+          <div class="card-body">
+            <div class="card-title">2 Ton VCE AMR</div>
+            <div class="card-tagline">
+              Balanced payload and maneuverability for most warehouse and factory flows.
+            </div>
+            <div class="card-footer">
+              <span>Payload: 2 tons</span>
+              <a href="#details-2-ton" class="card-link">View details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 Ton AMR -->
+        <article class="card" data-product="3-ton">
+          <div class="card-image-wrapper">
+            <img src="3 Ton AMR.png" alt="3 Ton AMR" />
+          </div>
+          <div class="card-body">
+            <div class="card-title">3 Ton VCE AMR</div>
+            <div class="card-tagline">
+              Heavy‑duty AMR for bulk material movement and demanding industrial environments.
+            </div>
+            <div class="card-footer">
+              <span>Payload: 3 tons</span>
+              <a href="#details-3-ton" class="card-link">View details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Auto Charging Station -->
+        <article class="card" data-product="charging">
+          <div class="card-image-wrapper">
+            <img src="Auto Charging Station.png" alt="Auto Charging Station" />
+          </div>
+          <div class="card-body">
+            <div class="card-title">Auto Charging Station</div>
+            <div class="card-tagline">
+              Automated docking and charging to keep AMR fleets running around the clock.
+            </div>
+            <div class="card-footer">
+              <span>Smart charging</span>
+              <a href="#details-charging" class="card-link">View details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DETAIL SECTIONS -->
+    <section id="details-1-ton" class="details-section">
+      <h2>1 Ton VCE AMR – Product details</h2>
+      <p>
+        The 1 Ton VCE AMR is optimized for compact spaces and lighter payloads. It is ideal for line‑side delivery,
+        kitting and small pallet movements, with safe navigation around people and existing equipment.
+      </p>
+      <a href="#top">Back to top</a>
+    </section>
+
+    <section id="details-2-ton" class="details-section">
+      <h2>2 Ton VCE AMR – Product details</h2>
+      <p>
+        The 2 Ton VCE AMR balances payload capacity and maneuverability, making it suitable for most warehouse and
+        factory intralogistics tasks. It can be integrated with higher‑level systems for task orchestration.
+      </p>
+      <a href="#top">Back to top</a>
+    </section>
+
+    <section id="details-3-ton" class="details-section">
+      <h2>3 Ton VCE AMR – Product details</h2>
+      <p>
+        The 3 Ton VCE AMR is built for heavy‑duty applications such as bulk material transport, large pallet
+        movements and high‑throughput lanes, with robust construction and advanced safety sensors.
+      </p>
+      <a href="#top">Back to top</a>
+    </section>
+
+    <section id="details-charging" class="details-section">
+      <h2>Auto Charging Station – Product details</h2>
+      <p>
+        The Auto Charging Station enables fully automated docking and battery charging for VCE AMRs. It reduces
+        manual intervention and supports 24/7 operation by scheduling charging cycles based on fleet utilization.
+      </p>
+      <a href="#top">Back to top</a>
+    </section>
+
+    <!-- ABOUT + CONTACT -->
+    <section id="about" class="two-column">
+      <div>
+        <h2 class="about-title">About VCE AMR</h2>
+        <p class="about-text">
+          VCE AMR focuses on a clear, industrial‑grade portfolio of autonomous mobile robots and supporting
+          infrastructure. The goal is simple: make material movement safer, more predictable and easier to scale
+          without redesigning your entire facility.
+        </p>
+      </div>
+      <div id="contact" class="contact-card">
+        <div class="contact-title">Contact & enquiries</div>
+        <div class="contact-text">
+          Share your layout, payloads and workflows, and we’ll help you map them to the right AMR configuration.
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Email:</span> your-email@example.com
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Phone:</span> +00 000 000 000
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location:</span> Your city / region
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Product</div>
+        <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" id="modal-more">View full details</button>
+        <button class="btn btn-primary-modal" type="button">Request information</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> VCE AMR. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = {
+      "1-ton": {
+        title: "1 Ton VCE AMR",
+        description:
+          "Compact AMR for light‑duty intralogistics, line‑side delivery and kitting tasks.",
+        specs:
+          "Payload: 1 ton · Compact footprint · Safety‑rated navigation and obstacle detection.",
+        detailsAnchor: "#details-1-ton",
+      },
+      "2-ton": {
+        title: "2 Ton VCE AMR",
+        description:
+          "Versatile AMR for medium‑load transport in warehouses and factories.",
+        specs:
+          "Payload: 2 tons · WMS/MES integration‑ready · Flexible routing and task handling.",
+        detailsAnchor: "#details-2-ton",
+      },
+      "3-ton": {
+        title: "3 Ton VCE AMR",
+        description:
+          "Heavy‑duty AMR for bulk material movement and demanding industrial environments.",
+        specs:
+          "Payload: 3 tons · Reinforced chassis · Advanced safety sensor suite.",
+        detailsAnchor: "#details-3-ton",
+      },
+      "charging": {
+        title: "Auto Charging Station",
+        description:
+          "Automated docking and charging solution for continuous AMR fleet operation.",
+        specs:
+          "Smart charging · Guided docking · Compatible with the VCE AMR portfolio.",
+        detailsAnchor: "#details-charging",
+      },
+    };
+
+    const modalBackdrop = document.getElementById("product-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalMoreBtn = document.getElementById("modal-more");
+    const closeBtn = modalBackdrop.querySelector(".modal-close");
+    let currentProductKey = null;
+
+    function openModal(key) {
+      const product = products[key];
+      if (!product) return;
+      currentProductKey = key;
+      modalTitle.textContent = product.title;
+      modalBody.innerHTML = `
+        <p>${product.description}</p>
+        <div class="modal-specs">${product.specs}</div>
+      `;
+      modalBackdrop.classList.add("active");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("active");
+      currentProductKey = null;
+    }
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", e => {
+        if (e.target.tagName === "A") return;
+        openModal(card.dataset.product);
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    modalMoreBtn.addEventListener("click", () => {
+      if (!currentProductKey) return;
+      const anchor = products[currentProductKey].detailsAnchor;
+      if (anchor) {
+        window.location.hash = anchor;
+        closeModal();
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
